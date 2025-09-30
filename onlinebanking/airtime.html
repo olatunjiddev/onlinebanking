@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Settings & Profile</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <a class="navbar-brand" href="dashboard.html">MyBank</a>
+        <div class="ml-auto">
+            <a href="dashboard.html" class="btn btn-outline-light btn-sm mr-2">Dashboard</a>
+            <a href="index.html" class="btn btn-outline-light btn-sm">Logout</a>
+        </div>
+    </nav>
+    <div class="container mt-4">
+
+        <h4 class="mb-4">Airtime/Data</h4>
+
+        <div class="card p-3">
+            <!-- Tabs -->
+            <ul class="nav nav-pills mb-3" id="billsTabs" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" id="airtime-tab" data-toggle="pill" href="#airtime" role="tab"
+                        aria-controls="airtime" aria-selected="true">Airtime/Data</a>
+                </li>
+            </ul>
+
+            <!-- Tab content -->
+            <div class="tab-content" id="billsTabsContent">
+                <div class="tab-pane fade show active" id="airtime" role="tabpanel" aria-labelledby="airtime-tab">
+
+                    <form>
+                        <div class="form-group">
+                            <label>Mobile Network</label>
+                            <select class="form-control">
+                                <option>MTN</option>
+                                <option>Airtel</option>
+                                <option>Glo</option>
+                                <option>9mobile</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="text" class="form-control" placeholder="Enter mobile number">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Purchase Type</label>
+                            <select class="form-control" id="purchaseType">
+                                <option value="airtime">Airtime</option>
+                                <option value="data">Data Bundle</option>
+                            </select>
+                        </div>
+
+                        <!-- Airtime Section -->
+                        <div id="airtimeSection">
+                            <div class="form-group">
+                                <label>Amount</label>
+                                <input type="number" class="form-control" placeholder="Enter airtime amount">
+                            </div>
+                        </div>
+
+                        <!-- Data Section -->
+                        <div id="dataSection" class="d-none">
+                            <div class="form-group">
+                                <label>Data Bundle</label>
+                                <select class="form-control">
+                                    <option>500MB - $2</option>
+                                    <option>1GB - $3.5</option>
+                                    <option>2GB - $6</option>
+                                    <option>5GB - $12</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">Buy</button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 4 JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <!-- Script to toggle between Airtime & Data -->
+    <script>
+        document.getElementById("purchaseType").addEventListener("change", function () {
+            if (this.value === "airtime") {
+                document.getElementById("airtimeSection").classList.remove("d-none");
+                document.getElementById("dataSection").classList.add("d-none");
+            } else {
+                document.getElementById("airtimeSection").classList.add("d-none");
+                document.getElementById("dataSection").classList.remove("d-none");
+            }
+        });
+    </script>
+</body>
+
+</html>

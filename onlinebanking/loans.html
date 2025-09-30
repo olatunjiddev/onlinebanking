@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Loans</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: #007bff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <a class="navbar-brand" href="dashboard.html">MyBank</a>
+        <div class="ml-auto">
+            <a href="dashboard.html" class="btn btn-outline-light btn-sm mr-2">Dashboard</a>
+            <a href="index.html" class="btn btn-outline-light btn-sm">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h4 class="mb-4">Loans</h4>
+
+        <div class="card p-3">
+            <ul class="nav nav-pills mb-3" id="loanTabs" role="tablist">
+                <li class="nav-item"><a class="nav-link active" id="apply-tab" data-toggle="pill" href="#apply"
+                        role="tab">Apply</a></li>
+                <li class="nav-item"><a class="nav-link" id="calc-tab" data-toggle="pill" href="#calc"
+                        role="tab">Calculator</a></li>
+                <li class="nav-item"><a class="nav-link" id="active-tab" data-toggle="pill" href="#active"
+                        role="tab">Active Loans</a></li>
+            </ul>
+
+            <div class="tab-content">
+                <!-- Loan Application -->
+                <div class="tab-pane fade show active" id="apply" role="tabpanel">
+                    <form>
+                        <div class="form-group">
+                            <label>Loan Type</label>
+                            <select class="form-control">
+                                <option>Personal Loan</option>
+                                <option>Business Loan</option>
+                                <option>Mortgage</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Amount Requested ($)</label>
+                            <input type="number" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Repayment Period (months)</label>
+                            <input type="number" class="form-control">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Submit Application</button>
+                    </form>
+                </div>
+
+                <!-- Loan Calculator -->
+                <div class="tab-pane fade" id="calc" role="tabpanel">
+                    <form id="loanCalcForm">
+                        <div class="form-group">
+                            <label>Loan Amount ($)</label>
+                            <input type="number" class="form-control" id="loanAmount">
+                        </div>
+                        <div class="form-group">
+                            <label>Interest Rate (%)</label>
+                            <input type="number" class="form-control" id="interestRate" value="10">
+                        </div>
+                        <div class="form-group">
+                            <label>Tenor (months)</label>
+                            <input type="number" class="form-control" id="loanTenor">
+                        </div>
+                        <button type="submit" class="btn btn-info btn-block">Calculate</button>
+                    </form>
+                    <div class="mt-3">
+                        <h6>Monthly Repayment: <span id="monthlyRepay">-</span></h6>
+                        <h6>Total Repayment: <span id="totalRepay">-</span></h6>
+                    </div>
+                </div>
+
+                <!-- Active Loans -->
+                <div class="tab-pane fade" id="active" role="tabpanel">
+                    <table class="table table-sm table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Loan Type</th>
+                                <th>Amount</th>
+                                <th>Balance</th>
+                                <th>Next Payment</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Personal Loan</td>
+                                <td>$5,000</td>
+                                <td>$2,400</td>
+                                <td>15 Oct 2025 - $200</td>
+                            </tr>
+                            <tr>
+                                <td>Business Loan</td>
+                                <td>$20,000</td>
+                                <td>$15,000</td>
+                                <td>1 Nov 2025 - $1,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+        document.getElementById("loanCalcForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const amount = parseFloat(document.getElementById("loanAmount").value);
+            const rate = parseFloat(document.getElementById("interestRate").value) / 100 / 12;
+            const months = parseInt(document.getElementById("loanTenor").value);
+            if (amount && rate && months) {
+                const monthly = (amount * rate) / (1 - Math.pow(1 + rate, -months));
+                document.getElementById("monthlyRepay").textContent = "$" + monthly.toFixed(2);
+                document.getElementById("totalRepay").textContent = "$" + (monthly * months).toFixed(2);
+            }
+        });
+    </script>
+</body>
+
+</html>

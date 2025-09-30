@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>My Accounts</title>
+    <!-- Bootstrap 4 CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <a class="navbar-brand" href="dashboard.html">MyBank</a>
+        <div class="ml-auto">
+            <a href="dashboard.html" class="btn btn-outline-light btn-sm mr-2">Dashboard</a>
+            <a href="index.html" class="btn btn-outline-light btn-sm">Logout</a>
+            <a href="transfer.html" class="btn btn-outline-light btn-sm">Transfer</a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+
+        <h4 class="mb-4">My Accounts</h4>
+
+        <div class="row">
+            <!-- Savings Account -->
+            <div class="col-md-4 mb-3">
+                <div class="card p-3">
+                    <h5 class="text-primary">Savings Account</h5>
+                    <p><strong>Account Number:</strong> 1234567890</p>
+                    <p><strong>Branch:</strong> Main Branch</p>
+                    <p><strong>Type:</strong> Savings</p>
+                    <h6 class="text-success">Balance: $5,200.00</h6>
+                    <div class="mt-3">
+                        <a href="#" class="btn btn-sm btn-outline-danger">PDF Statement</a>
+                        <a href="#" class="btn btn-sm btn-outline-success">Excel Statement</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Current Account -->
+            <div class="col-md-4 mb-3">
+                <div class="card p-3">
+                    <h5 class="text-primary">Current Account</h5>
+                    <p><strong>Account Number:</strong> 9876543210</p>
+                    <p><strong>Branch:</strong> City Branch</p>
+                    <p><strong>Type:</strong> Current</p>
+                    <h6 class="text-success">Balance: $2,850.50</h6>
+                    <div class="mt-3">
+                        <a href="#" class="btn btn-sm btn-outline-danger">PDF Statement</a>
+                        <a href="#" class="btn btn-sm btn-outline-success">Excel Statement</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Domiciliary Account -->
+            <div class="col-md-4 mb-3">
+                <div class="card p-3">
+                    <h5 class="text-primary">Domiciliary Account</h5>
+                    <p><strong>Account Number:</strong> 1122334455</p>
+                    <p><strong>Branch:</strong> International Branch</p>
+                    <p><strong>Type:</strong> USD Dollar</p>
+                    <h6 class="text-success">Balance: $12,000.00</h6>
+                    <div class="mt-3">
+                        <a href="#" class="btn btn-sm btn-outline-danger">PDF Statement</a>
+                        <a href="#" class="btn btn-sm btn-outline-success">Excel Statement</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 4 + JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>

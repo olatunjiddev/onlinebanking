@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Extra Features</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-mode {
+            background-color: #121212 !important;
+            color: #f1f1f1 !important;
+        }
+
+        .dark-mode .card {
+            background-color: #1e1e1e;
+            color: #f1f1f1;
+        }
+
+        .chat-box {
+            max-height: 250px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .chat-message {
+            margin-bottom: 8px;
+        }
+
+        .chat-message.user {
+            text-align: right;
+            color: #007bff;
+        }
+
+        .notification-item {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <a class="navbar-brand" href="dashboard.html">MyBank</a>
+        <div class="ml-auto">
+            <button id="toggleMode" class="btn btn-outline-light btn-sm mr-2">🌙 Dark Mode</button>
+            <a href="dashboard.html" class="btn btn-outline-light btn-sm mr-2">Dashboard</a>
+            <a href="index.html" class="btn btn-outline-light btn-sm">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h4 class="mb-4">Extra Features</h4>
+
+        <div class="row">
+
+            <!-- Search & Export -->
+            <div class="col-md-6 mb-4">
+                <div class="card p-3">
+                    <h6>Search Transactions</h6>
+                    <form>
+                        <div class="form-group">
+                            <input type="text" class="form-control"
+                                placeholder="Search by date, amount, or description">
+                        </div>
+                        <button class="btn btn-primary btn-sm">Search</button>
+                    </form>
+                    <hr>
+                    <h6>Export Statement</h6>
+                    <button class="btn btn-outline-success btn-sm">Download PDF</button>
+                    <button class="btn btn-outline-info btn-sm">Download Excel</button>
+                </div>
+            </div>
+
+            <!-- Notifications -->
+            <div class="col-md-6 mb-4">
+                <div class="card p-3">
+                    <h6>Notifications Center</h6>
+                    <div class="notification-item">
+                        <strong>Debit Alert:</strong> -$200 (Transfer to GTBank) <small class="text-muted">Today</small>
+                    </div>
+                    <div class="notification-item">
+                        <strong>Credit Alert:</strong> +$500 (Salary) <small class="text-muted">Yesterday</small>
+                    </div>
+                    <div class="notification-item">
+                        <strong>Loan Reminder:</strong> Payment due in 5 days <small class="text-muted">2 days
+                            ago</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat / Support -->
+            <div class="col-md-12">
+                <div class="card p-3">
+                    <h6>Customer Support</h6>
+                    <div class="chat-box mb-2" id="chatBox">
+                        <div class="chat-message">👩‍💼 Support: Hello! How can we assist you today?</div>
+                        <div class="chat-message user">🙋 I have an issue with my last transaction.</div>
+                    </div>
+                    <form id="chatForm" class="form-inline">
+                        <input type="text" id="chatInput" class="form-control mr-2" placeholder="Type a message..."
+                            style="flex:1;">
+                        <button type="submit" class="btn btn-success btn-sm">Send</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap 4 JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <script>
+        // Dark Mode Toggle
+        document.getElementById("toggleMode").addEventListener("click", function () {
+            document.body.classList.toggle("dark-mode");
+            this.textContent = document.body.classList.contains("dark-mode") ? "☀ Light Mode" : "🌙 Dark Mode";
+        });
+
+        // Simple Chat Simulation
+        document.getElementById("chatForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const input = document.getElementById("chatInput");
+            const msg = input.value.trim();
+            if (msg) {
+                const chatBox = document.getElementById("chatBox");
+                const newMsg = document.createElement("div");
+                newMsg.classList.add("chat-message", "user");
+                newMsg.textContent = "🙋 " + msg;
+                chatBox.appendChild(newMsg);
+                input.value = "";
+                chatBox.scrollTop = chatBox.scrollHeight;
+                setTimeout(() => {
+                    const reply = document.createElement("div");
+                    reply.classList.add("chat-message");
+                    reply.textContent = "👩‍💼 Support: Thank you, we’ll check this and get back.";
+                    chatBox.appendChild(reply);
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                }, 1000);
+            }
+        });
+    </script>
+
+</body>
+
+</html>

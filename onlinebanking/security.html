@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Security Features</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            display: inline-block;
+        }
+
+        .toggle-switch input {
+            display: none;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: #28a745;
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(26px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <a class="navbar-brand" href="dashboard.html">MyBank</a>
+        <div class="ml-auto">
+            <a href="dashboard.html" class="btn btn-outline-light btn-sm mr-2">Dashboard</a>
+            <a href="index.html" class="btn btn-outline-light btn-sm">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h4 class="mb-4">Security Settings</h4>
+
+        <div class="card p-3">
+            <!-- 2FA -->
+            <h6>Two-Factor Authentication (2FA)</h6>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span>Enable 2FA for login & transactions</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <!-- Transaction PIN / Token -->
+            <h6>Transaction PIN / Token</h6>
+            <form class="mb-3">
+                <div class="form-group">
+                    <label>Set/Update Transaction PIN</label>
+                    <input type="password" class="form-control" placeholder="Enter new 4-digit PIN">
+                </div>
+                <button type="submit" class="btn btn-warning btn-sm">Update PIN</button>
+            </form>
+            <form>
+                <div class="form-group">
+                    <label>One-Time Token (via SMS/Email/App)</label>
+                    <input type="text" class="form-control" placeholder="Enter token">
+                </div>
+                <button type="submit" class="btn btn-info btn-sm">Verify Token</button>
+            </form>
+
+            <hr>
+
+            <!-- Session Timeout -->
+            <h6>Session Timeout</h6>
+            <form class="form-inline mb-3">
+                <label class="mr-2">Auto logout after:</label>
+                <select class="form-control">
+                    <option>5 minutes</option>
+                    <option>10 minutes</option>
+                    <option selected>15 minutes</option>
+                    <option>30 minutes</option>
+                </select>
+                <button type="submit" class="btn btn-secondary btn-sm ml-2">Save</button>
+            </form>
+
+            <!-- Device Recognition -->
+            <h6>Device Recognition</h6>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span>Alert me on new device login</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <ul class="list-group mb-3">
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    iPhone 12 – Lagos, Nigeria
+                    <button class="btn btn-sm btn-danger">Remove</button>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    Windows Laptop – Abuja, Nigeria
+                    <button class="btn btn-sm btn-danger">Remove</button>
+                </li>
+            </ul>
+
+            <!-- Captcha -->
+            <h6>Login Protection (Captcha)</h6>
+            <div class="form-check mb-2">
+                <input id="Enable" class="form-check-input" type="checkbox" checked>
+                <label for="Enable" class="form-check-label">Enable reCAPTCHA on login</label>
+            </div>
+            <button class="btn btn-primary btn-block">Save All Security Settings</button>
+        </div>
+    </div>
+
+    <!-- Bootstrap 4 JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>User Dashboard - Responsive Sidebar</title>
+
+    <!-- Bootstrap 4 CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 220px;
+            background-color: #007bff;
+            color: #fff;
+            padding-top: 20px;
+            transform: translateX(0);
+            transition: transform 0.28s ease-in-out;
+            z-index: 1050;
+        }
+
+        .sidebar h4 {
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .sidebar a {
+            color: #fff;
+            display: block;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin: 3px 10px;
+            font-weight: 500;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .sidebar .btn-danger {
+            width: 90%;
+            margin: 15px auto;
+            display: block;
+        }
+
+        /* Content offset on wide screens */
+        .content {
+            padding: 20px;
+            transition: margin-left 0.28s ease-in-out;
+        }
+
+        /* Overlay (for mobile when sidebar is open) */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 1040;
+            display: none;
+        }
+
+        .overlay.show {
+            display: block;
+        }
+
+        /* Disable scroll when sidebar open */
+        .no-scroll {
+            overflow: hidden;
+        }
+
+        /* ---------- Responsive Rules ---------- */
+        /* Mobile: hide sidebar by translating it left; show toggle button */
+        @media (max-width: 767.98px) {
+            .sidebar {
+                transform: translateX(-110%);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            /* content should not be pushed on small screens */
+            .content {
+                margin-left: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+                position: fixed;
+                top: 12px;
+                left: 12px;
+                z-index: 1060;
+            }
+        }
+
+        /* Desktop: keep sidebar visible and push content */
+        @media (min-width: 768px) {
+            .sidebar {
+                transform: translateX(0);
+            }
+
+            .menu-toggle {
+                display: none;
+            }
+
+            .content {
+                margin-left: 240px;
+                /* sidebar width + small gap */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Hamburger toggle (mobile only) -->
+    <button type="button" class="btn btn-outline-primary menu-toggle d-md-none">
+        <span class="sr-only">Open menu</span>
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" aria-label="Main navigation">
+        <h4 class="text-center mb-4">MyBank</h4>
+        <a href="accounts.html">Accounts</a>
+        <a href="transfer.html">Transfers</a>
+        <a href="bills.html">Bills</a>
+        <a href="cards.html">Cards</a>
+        <a href="airtime.html">Airtime/Data</a>
+        <a href="loans.html">Loans</a>
+        <a href="investment.html">Investments</a>
+        <a href="settings.html">Settings</a>
+        <a href="security.html">Security</a>
+        <a href="extras.html">Extras</a>
+        <a href="index.html" class="btn btn-danger btn-sm">Logout</a>
+    </nav>
+
+    <!-- Overlay -->
+    <div class="overlay" aria-hidden="true"></div>
+
+    <!-- Main Content -->
+    <main class="content mt-5" role="main">
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Account Balance -->
+                <div class="col mb-3">
+                    <div class="card p-3">
+                        <h5>Account Balance</h5>
+                        <h3 class="text-success">$12,450.00</h3>
+                        <p class="text-muted small">Last updated: just now</p>
+                        <div class="row">
+                            <div class="col">
+                                <div class="card">
+                                    <!-- <i class="fa-solid fa-right-left fa-2x text-success mb-2"></i> -->
+                                    <a href="#" class="btn btn-dark">Fund Account</a>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card">
+                                    <!-- <i class="fa-solid fa-circle-plus fa-2x text-success mb-2"></i> -->
+                                    <a href="transaction.html" class="btn btn-dark">Transaction Histroy</a>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Recent Transactions -->
+            <div class="row">
+                <div class="col mb-3">
+                    <div class="card p-3">
+                        <h5>Recent Transactions</h5>
+                        <table class="table table-sm table-striped mt-2">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th class="text-right">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>25 Sep 2025</td>
+                                    <td>Electricity Bill</td>
+                                    <td class="text-danger text-right">- $120.00</td>
+                                </tr>
+                                <tr>
+                                    <td>23 Sep 2025</td>
+                                    <td>Salary Credit</td>
+                                    <td class="text-success text-right">+ $3,000.00</td>
+                                </tr>
+                                <tr>
+                                    <td>20 Sep 2025</td>
+                                    <td>Airtime Purchase</td>
+                                    <td class="text-danger text-right">- $15.00</td>
+                                </tr>
+                                <tr>
+                                    <td>18 Sep 2025</td>
+                                    <td>Transfer to John Doe</td>
+                                    <td class="text-danger text-right">- $200.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <a href="#" class="btn btn-link btn-sm">View All</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="row mt-3">
+            <div class="col-md-3 col-6 mb-3">
+                <div class="card text-center p-3">
+                    <i class="fas fa-exchange-alt fa-2x text-primary mb-2"></i>
+                    <h6>Transfer</h6>
+                    <a href="transfer.html" class="btn btn-outline-primary btn-sm mt-2">Go</a>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <div class="card text-center p-3">
+                    <i class="fas fa-file-invoice-dollar fa-2x text-info mb-2"></i>
+                    <h6>Bill Payment</h6>
+                    <a href="bills.html" class="btn btn-outline-info btn-sm mt-2">Go</a>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <div class="card text-center p-3">
+                    <i class="fas fa-mobile-alt fa-2x text-success mb-2"></i>
+                    <h6>Airtime/Data</h6>
+                    <a href="airtime.html" class="btn btn-outline-success btn-sm mt-2">Go</a>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <div class="card text-center p-3">
+                    <i class="fas fa-credit-card fa-2x text-warning mb-2"></i>
+                    <h6>Cards</h6>
+                    <a href="cards.html" class="btn btn-outline-warning btn-sm mt-2">Go</a>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+       <nav class="navbar fixed-bottom navbar-light bg-white border-top d-flex justify-content-around">
+        <a href="#"></a>
+       </nav>
+
+    <!-- Scripts: jQuery, Popper, Bootstrap, FontAwesome -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://kit.fontawesome.com/a2e0e6ad8f.js" crossorigin="anonymous"></script>
+
+    <script>
+        (function () {
+            const toggleBtn = document.querySelector('.menu-toggle');
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.querySelector('.overlay');
+
+            function openSidebar() {
+                sidebar.classList.add('active');
+                overlay.classList.add('show');
+                document.body.classList.add('no-scroll');
+            }
+
+            function closeSidebar() {
+                sidebar.classList.remove('active');
+                overlay.classList.remove('show');
+                document.body.classList.remove('no-scroll');
+            }
+
+            // Toggle button opens/closes
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', function () {
+                    if (sidebar.classList.contains('active')) closeSidebar();
+                    else openSidebar();
+                });
+            }
+
+            // Clicking overlay closes sidebar
+            overlay.addEventListener('click', closeSidebar);
+
+            // On resize -> ensure classes reset for desktop
+            window.addEventListener('resize', function () {
+                if (window.innerWidth >= 768) {
+                    // make sure sidebar is visible and overlay removed on desktop
+                    sidebar.classList.remove('active');
+                    overlay.classList.remove('show');
+                    document.body.classList.remove('no-scroll');
+                }
+            });
+        })();
+    </script>
+</body>
+
+</html>

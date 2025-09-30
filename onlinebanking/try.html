@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Banking Dashboard</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #0d0d0d;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            padding-bottom: 80px;
+            /* for bottom nav */
+        }
+
+        .profile-section img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+        }
+
+        .balance-card {
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: left;
+        }
+
+        .balance-card h2 {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .btn-action {
+            width: 48%;
+            border-radius: 10px;
+        }
+
+        .alert-upgrade {
+            background: #222;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .quick-access .col {
+            padding: 5px;
+        }
+
+        .quick-access .card {
+            background: #1c1c1c;
+            border-radius: 12px;
+            padding: 15px 5px;
+            border: none;
+            text-align: center;
+            color: #fff;
+        }
+
+        .quick-access i {
+            font-size: 22px;
+            margin-bottom: 5px;
+            color: #f1f1f1;
+        }
+
+        .transaction-list {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 10px 15px;
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+
+        .transaction-item small {
+            color: #aaa;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #1a1a1a;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            border-top: 1px solid #333;
+        }
+
+        .bottom-nav a {
+            color: #fff;
+            font-size: 12px;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .bottom-nav i {
+            display: block;
+            font-size: 20px;
+            margin-bottom: 3px;
+        }
+    </style>
+    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+</head>
+
+<body>
+
+    <div class="container-fluid mt-3">
+
+        <!-- Top -->
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center profile-section">
+                <img src="https://via.placeholder.com/45" alt="Profile" class="mr-2">
+                <div>
+                    <h6 class="mb-0">Hi, Yaya</h6>
+                </div>
+            </div>
+            <i class="far fa-comment-dots"></i>
+        </div>
+
+        <!-- Balance -->
+        <div class="balance-card mt-3">
+            <p class="mb-1">Nigerian Naira</p>
+            <h2>₦8.75</h2>
+            <small>Last updated 2 sec. ago</small>
+            <div class="d-flex justify-content-between mt-3">
+                <button class="btn btn-primary btn-action">Transfer</button>
+                <button class="btn btn-outline-light btn-action">Add Money</button>
+            </div>
+        </div>
+
+        <!-- Upgrade -->
+        <div class="alert-upgrade d-flex justify-content-between align-items-center">
+            <div>
+                <strong>Upgrade to Tier 3</strong><br>
+                <small>Please, add a proof of address to increase your account limits.</small>
+            </div>
+            <button class="btn btn-danger btn-sm">Not Done</button>
+        </div>
+
+        <!-- Quick Access -->
+        <h6>Quick Access</h6>
+        <div class="row quick-access text-center">
+            <div class="col-3">
+                <div class="card">
+                    <i class="fas fa-phone"></i>
+                    <small>Airtime</small>
+                </div>
+            </div>
+            <div class="col-3">
+                <div class="card">
+                    <i class="fas fa-wifi"></i>
+                    <small>Internet</small>
+                </div>
+            </div>
+            <div class="col-3">
+                <div class="card">
+                    <i class="fas fa-dice"></i>
+                    <small>Betting</small>
+                </div>
+            </div>
+            <div class="col-3">
+                <div class="card">
+                    <i class="fas fa-lightbulb"></i>
+                    <small>Electricity</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transactions -->
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <h6>Transactions</h6>
+            <a href="#" class="text-success">View All</a>
+        </div>
+        <div class="transaction-list mt-2">
+            <div class="transaction-item">
+                <div>
+                    <strong>MTN NG VTU</strong><br>
+                    <small>4:27 AM</small>
+                </div>
+                <div>₦1,000.00</div>
+            </div>
+            <div class="transaction-item">
+                <div>
+                    <strong>Yusuf Olatunji Yaya</strong><br>
+                    <small>5:19 PM</small>
+                </div>
+                <div class="text-success">+₦1,000.00</div>
+            </div>
+            <div class="transaction-item">
+                <div>
+                    <strong>Yusuf Olatunji Yaya</strong><br>
+                    <small>Earlier</small>
+                </div>
+                <div>₦280.00</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <!-- Bottom Navigation -->
+    <nav class="navbar fixed-bottom navbar-light bg-white border-top d-flex justify-content-around">
+        <a href="#" class="text-center">
+            <i class="fas fa-home text-success"></i>
+            <div class="small text-success">Home</div>
+        </a>
+        <a href="#" class="text-center">
+            <i class="fas fa-gift text-secondary"></i>
+            <div class="small text-secondary">Rewards</div>
+        </a>
+        <a href="#" class="text-center">
+            <i class="fas fa-chart-line text-secondary"></i>
+            <div class="small text-secondary">Finance</div>
+        </a>
+        <a href="#" class="text-center">
+            <i class="fas fa-credit-card text-secondary"></i>
+            <div class="small text-secondary">Cards</div>
+        </a>
+        <a href="#" class="text-center position-relative">
+            <i class="fas fa-user-circle text-secondary"></i>
+            <div class="small text-secondary">Me</div>
+            <!-- Notification dot -->
+            <span class="badge badge-danger position-absolute" style="top:0; right:20px; font-size:8px;">●</span>
+        </a>
+    </nav>
+
+    
+    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

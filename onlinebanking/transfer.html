@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Transfers</title>
+    <!-- Bootstrap 4 CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: #007bff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <a class="navbar-brand" href="dashboard.html">MyBank</a>
+        <div class="ml-auto">
+            <a href="dashboard.html" class="btn btn-outline-light btn-sm mr-2">Dashboard</a>
+            <a href="index.html" class="btn btn-outline-light btn-sm">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h4 class="mb-4">Transfers</h4>
+
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card p-3">
+                    <!-- Tabs for Transfer Options -->
+                    <ul class="nav nav-pills mb-3" id="transferTabs" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="wema-tab" data-toggle="pill" href="#wema" role="tab">Wema
+                                Bank</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="other-tab" data-toggle="pill" href="#other" role="tab">Other Banks
+                                (NIBSS/NEFT)</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="intl-tab" data-toggle="pill" href="#intl"
+                                role="tab">International</a>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content">
+                        <!-- Wema Bank Transfer -->
+                        <div class="tab-pane fade show active" id="wema" role="tabpanel">
+                            <form>
+                                <div class="form-group">
+                                    <label>Beneficiary Account Number</label>
+                                    <input type="text" class="form-control" placeholder="Enter account number">
+                                </div>
+                                <div class="form-group">
+                                    <label>Amount</label>
+                                    <input type="number" class="form-control" placeholder="Enter amount">
+                                </div>
+                                <div class="form-group">
+                                    <label>Narration</label>
+                                    <input type="text" class="form-control" placeholder="e.g. School Fees">
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block">Transfer</button>
+                            </form>
+                        </div>
+
+                        <!-- Other Banks Transfer -->
+                        <div class="tab-pane fade" id="other" role="tabpanel">
+                            <form>
+                                <div class="form-group">
+                                    <label>Select Bank</label>
+                                    <select class="form-control">
+                                        <option>Access Bank</option>
+                                        <option>GTBank</option>
+                                        <option>UBA</option>
+                                        <option>Zenith Bank</option>
+                                        <option>First Bank</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Beneficiary Account Number</label>
+                                    <input type="text" class="form-control" placeholder="Enter account number">
+                                </div>
+                                <div class="form-group">
+                                    <label>Amount</label>
+                                    <input type="number" class="form-control" placeholder="Enter amount">
+                                </div>
+                                <div class="form-group">
+                                    <label>Narration</label>
+                                    <input type="text" class="form-control" placeholder="e.g. Rent Payment">
+                                </div>
+                                <button type="submit" class="btn btn-info btn-block">Transfer</button>
+                            </form>
+                        </div>
+
+                        <!-- International Transfer -->
+                        <div class="tab-pane fade" id="intl" role="tabpanel">
+                            <form>
+                                <div class="form-group">
+                                    <label>Beneficiary Name</label>
+                                    <input type="text" class="form-control" placeholder="Full Name">
+                                </div>
+                                <div class="form-group">
+                                    <label>Beneficiary Bank</label>
+                                    <input type="text" class="form-control" placeholder="Bank Name">
+                                </div>
+                                <div class="form-group">
+                                    <label>SWIFT Code</label>
+                                    <input type="text" class="form-control" placeholder="SWIFT Code">
+                                </div>
+                                <div class="form-group">
+                                    <label>Account Number / IBAN</label>
+                                    <input type="text" class="form-control" placeholder="IBAN or Account No">
+                                </div>
+                                <div class="form-group">
+                                    <label>Amount (USD)</label>
+                                    <input type="number" class="form-control" placeholder="Enter amount">
+                                </div>
+                                <div class="form-group">
+                                    <label>Narration</label>
+                                    <input type="text" class="form-control" placeholder="e.g. Business Payment">
+                                </div>
+                                <button type="submit" class="btn btn-success btn-block">Transfer</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Beneficiary Management -->
+            <div class="col-md-4">
+                <div class="card p-3">
+                    <h5>Saved Beneficiaries</h5>
+                    <ul class="list-group mb-3">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            John Doe - Wema Bank
+                            <button class="btn btn-sm btn-danger">Delete</button>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Mary Smith - GTBank
+                            <button class="btn btn-sm btn-danger">Delete</button>
+                        </li>
+                    </ul>
+                    <button class="btn btn-outline-primary btn-sm btn-block">Add New Beneficiary</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 4 JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>

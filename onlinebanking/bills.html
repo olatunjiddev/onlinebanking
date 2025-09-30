@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Bills & Payments</title>
+    <!-- Bootstrap 4 CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: #007bff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <a class="navbar-brand" href="dashboard.html">MyBank</a>
+        <div class="ml-auto">
+            <a href="dashboard.html" class="btn btn-outline-light btn-sm mr-2">Dashboard</a>
+            <a href="index.html" class="btn btn-outline-light btn-sm">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+         <h4 class="mb-4">Bills & Payments</h4>
+
+        <div class="card p-3">
+            <!-- Tabs -->
+            <ul class="nav nav-pills mb-3" id="billsTabs" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" id="utilities-tab" data-toggle="pill" href="#utilities"
+                        role="tab">Utilities</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="gov-tab" data-toggle="pill" href="#gov" role="tab">Government</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="merchants-tab" data-toggle="pill" href="#merchants"
+                        role="tab">Merchants/School Fees</a>
+                </li>
+            </ul>
+
+            <div class="tab-content">
+
+                <!-- Utilities -->
+                <div class="tab-pane fade show active" id="utilities" role="tabpanel">
+                    <form>
+                        <div class="form-group">
+                            <label>Select Utility</label>
+                            <select class="form-control">
+                                <option>Electricity</option>
+                                <option>DSTV</option>
+                                <option>GOtv</option>
+                                <option>Water</option>
+                                <option>Internet</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Customer/Smart Card Number</label>
+                            <input type="text" class="form-control" placeholder="Enter customer number">
+                        </div>
+                        <div class="form-group">
+                            <label>Amount</label>
+                            <input type="number" class="form-control" placeholder="Enter amount">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Pay Bill</button>
+                    </form>
+                </div>
+
+                <!-- Government -->
+                <div class="tab-pane fade" id="gov" role="tabpanel">
+                    <form>
+                        <div class="form-group">
+                            <label>Payment Type</label>
+                            <select class="form-control">
+                                <option>Tax Payment</option>
+                                <option>Levy</option>
+                                <option>Other Government Fees</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Reference Number</label>
+                            <input type="text" class="form-control" placeholder="Enter reference number">
+                        </div>
+                        <div class="form-group">
+                            <label>Amount</label>
+                            <input type="number" class="form-control" placeholder="Enter amount">
+                        </div>
+                        <button type="submit" class="btn btn-info btn-block">Pay Government Fees</button>
+                    </form>
+                </div>
+
+                <!-- Merchants & School Fees -->
+                <div class="tab-pane fade" id="merchants" role="tabpanel">
+                    <form>
+                        <div class="form-group">
+                            <label>Merchant/School</label>
+                            <select class="form-control">
+                                <option>ABC University</option>
+                                <option>XYZ High School</option>
+                                <option>Online Store</option>
+                                <option>Other Merchant</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Student/Invoice Number</label>
+                            <input type="text" class="form-control" placeholder="Enter student or invoice number">
+                        </div>
+                        <div class="form-group">
+                            <label>Amount</label>
+                            <input type="number" class="form-control" placeholder="Enter amount">
+                        </div>
+                        <button type="submit" class="btn btn-warning btn-block">Pay Merchant</button>
+                    </form>
+                </div>
+
+                <!-- Airtime & Data -->
+                <!-- <div class="tab-pane fade" id="airtime" role="tabpanel">
+                    <form>
+                        <div class="form-group">
+                            <label>Mobile Network</label>
+                            <select class="form-control">
+                                <option>MTN</option>
+                                <option>Airtel</option>
+                                <option>Glo</option>
+                                <option>9mobile</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="text" class="form-control" placeholder="Enter mobile number">
+                        </div>
+                        <div class="form-group">
+                            <label>Purchase Type</label>
+                            <select class="form-control" id="purchaseType">
+                                <option value="airtime">Airtime</option>
+                                <option value="data">Data Bundle</option>
+                            </select>
+                        </div>
+                        <div id="airtimeSection">
+                            <div class="form-group">
+                                <label>Amount</label>
+                                <input type="number" class="form-control" placeholder="Enter airtime amount">
+                            </div>
+                        </div>
+                        <div id="dataSection" class="d-none">
+                            <div class="form-group">
+                                <label>Data Bundle</label>
+                                <select class="form-control">
+                                    <option>500MB - $2</option>
+                                    <option>1GB - $3.5</option>
+                                    <option>2GB - $6</option>
+                                    <option>5GB - $12</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-success btn-block">Buy</button>
+                    </form>
+                </div> -->
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 4 JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <script>
+        // Toggle between Airtime and Data
+        const purchaseType = document.getElementById("purchaseType");
+        const airtimeSection = document.getElementById("airtimeSection");
+        const dataSection = document.getElementById("dataSection");
+
+        purchaseType.addEventListener("change", function () {
+            if (this.value === "airtime") {
+                airtimeSection.classList.remove("d-none");
+                dataSection.classList.add("d-none");
+            } else {
+                airtimeSection.classList.add("d-none");
+                dataSection.classList.remove("d-none");
+            }
+        });
+    </script>
+
+</body>
+
+</html>

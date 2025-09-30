@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Cards Management</title>
+    <!-- Bootstrap 4 CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .card-custom {
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: #007bff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <a class="navbar-brand" href="dashboard.html">MyBank</a>
+        <div class="ml-auto">
+            <a href="dashboard.html" class="btn btn-outline-light btn-sm mr-2">Dashboard</a>
+            <a href="index.html" class="btn btn-outline-light btn-sm">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h4 class="mb-4">Cards Management</h4>
+
+        <div class="card card-custom p-3">
+            <!-- Tabs -->
+            <ul class="nav nav-pills mb-3" id="cardTabs" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" id="request-tab" data-toggle="pill" href="#request" role="tab">Request
+                        New Card</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="manage-tab" data-toggle="pill" href="#manage" role="tab">Manage Cards</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="limits-tab" data-toggle="pill" href="#limits" role="tab">Set Limits</a>
+                </li>
+            </ul>
+
+            <div class="tab-content">
+
+                <!-- Request New Card -->
+                <div class="tab-pane fade show active" id="request" role="tabpanel">
+                    <form>
+                        <div class="form-group">
+                            <label>Card Type</label>
+                            <select class="form-control">
+                                <option>Debit Card</option>
+                                <option>Credit Card</option>
+                                <option>Prepaid Card</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Account to Link</label>
+                            <select class="form-control">
+                                <option>Savings - 1234567890</option>
+                                <option>Current - 9876543210</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Request Card</button>
+                    </form>
+                </div>
+
+                <!-- Manage Cards -->
+                <div class="tab-pane fade" id="manage" role="tabpanel">
+                    <h6 class="mb-3">Active Cards</h6>
+                    <ul class="list-group">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Debit Card (**** 1234)
+                            <div>
+                                <button class="btn btn-sm btn-danger">Block</button>
+                                <button class="btn btn-sm btn-success">Unblock</button>
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Credit Card (**** 5678)
+                            <div>
+                                <button class="btn btn-sm btn-danger">Block</button>
+                                <button class="btn btn-sm btn-success">Unblock</button>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Set Spending Limits -->
+                <div class="tab-pane fade" id="limits" role="tabpanel">
+                    <form>
+                        <div class="form-group">
+                            <label>Select Card</label>
+                            <select class="form-control">
+                                <option>Debit Card (**** 1234)</option>
+                                <option>Credit Card (**** 5678)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Daily Limit ($)</label>
+                            <input type="number" class="form-control" placeholder="Enter daily limit">
+                        </div>
+                        <div class="form-group">
+                            <label>Monthly Limit ($)</label>
+                            <input type="number" class="form-control" placeholder="Enter monthly limit">
+                        </div>
+                        <button type="submit" class="btn btn-warning btn-block">Update Limits</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 4 JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>
